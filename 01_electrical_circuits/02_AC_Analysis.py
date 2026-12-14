@@ -31,15 +31,16 @@ real_power = rms_voltage * rms_current * power_factor
 
 phase_angle = np.arctan((total_reactance) / resistance)
 
+z_total = resistance + 1j * (angular_frequency * inductance - (1/(angular_frequency * capacitance)))
 
 # Plot results
 # plt.semilogx(freq_range, C_reactance)
 # plt.semilogx(freq_range, L_reactance)
 # plt.semilogx(freq_range, abs(impedance))
-fig1 = plt.figure()
-plt.semilogx(freq_range, impedance)
-fig2 = plt.figure()
-plt.semilogx(freq_range, rms_current)
-fig1.show()
-fig2.show()
-input()
+# fig1 = plt.figure()
+# plt.semilogx(freq_range, impedance)
+# fig2 = plt.figure()
+# plt.semilogx(freq_range, rms_current)
+# fig1.show()
+# fig2.show()
+# input()
