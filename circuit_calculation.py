@@ -267,3 +267,18 @@ def solve_dc_circuit(resistors, fixed_voltages):
         node_voltages[node] = float(voltage)
 
     return node_voltages
+
+
+def lin_solver(a,b): 
+    
+    adim = len(a)
+    
+    vals = np.eye(adim)
+    for x in range(adim):
+        vals[x] = a[x] / b[x]
+        print(vals)
+    if np.all(vals) == True: 
+        return "Linearly dependent"
+    A = np.linalg.inv(a)
+    x = A @ b 
+    return True
