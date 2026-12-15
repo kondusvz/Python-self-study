@@ -271,14 +271,10 @@ def solve_dc_circuit(resistors, fixed_voltages):
 
 def lin_solver(a,b): 
     
-    adim = len(a)
-    
-    vals = np.eye(adim)
-    for x in range(adim):
-        vals[x] = a[x] / b[x]
-        print(vals)
-    if np.all(vals) == True: 
-        return "Linearly dependent"
-    A = np.linalg.inv(a)
-    x = A @ b 
-    return True
+    indordep = np.linalg.det(a)
+    if indordep == 0: 
+        return "Singular matrix"
+    else:
+        A = np.linalg.inv(a)
+        x = A @ b 
+        return x
